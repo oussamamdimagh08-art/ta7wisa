@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050817">
+  <title>TA7WISA | Quiz gestuel tunisien</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <video id="camera" autoplay playsinline muted></video>
+  <canvas id="fx"></canvas>
+  <div class="shade"></div>
+
+  <main>
+    <section id="menu" class="screen active menu">
+      <div class="brand">T7</div>
+      <p class="eyebrow">UNE AVENTURE GESTUELLE TUNISIENNE</p>
+      <h1>TA<span>7</span>WISA</h1>
+      <p class="tagline">Dour, i5tar, w chouf win bech toussel.</p>
+      <div class="mode-grid">
+        <button class="mode culture" data-mode="culture">
+          <i>★</i><span><b>Ta7wisa fi Tounes</b><small>Culture, bled, mekla w tarikh</small></span><em>→</em>
+        </button>
+        <button class="mode sitcom" data-mode="sitcom">
+          <i>7</i><span><b>Ta7wisa Choufli 7al</b><small>Personnages, 7keyet w details</small></span><em>→</em>
+        </button>
+      </div>
+      <div class="how"><span>✋ Main ouverte + gauche = BLEU</span><span>✊ Poing + droite = ROUGE</span></div>
+      <p class="privacy">La camera ne demarre qu'apres le choix du mode.</p>
+    </section>
+
+    <section id="loading" class="screen loading">
+      <div class="scanner"><i></i></div>
+      <h2 id="loadTitle">N7adhrou fil camera...</h2>
+      <p id="loadText">Autorise la camera puis montre une main.</p>
+      <button id="retry" class="secondary hidden">3awed jareb</button>
+    </section>
+
+    <section id="game" class="screen game">
+      <header class="hud">
+        <div><small>NIVEAU</small><b id="level">1 / 10</b></div>
+        <div class="progress"><i id="progress"></i></div>
+        <div class="score"><small>SCORE</small><b id="score">0</b></div>
+      </header>
+
+      <article class="question-card">
+        <small id="modeName">TA7WISA FI TOUNES</small>
+        <h2 id="question">Question</h2>
+        <p id="instruction">Raja3 yeddek lil west bech tebda</p>
+      </article>
+
+      <div class="arena">
+        <div class="door-zone blue-zone" id="blueZone">
+          <div class="gesture-label">✋ MAIN OUVERTE</div>
+          <button class="door-button" id="blueDoor">
+            <span class="door-frame">
+              <span class="portal"></span>
+              <span class="door">
+                <span class="answer-card" id="blueAnswer">A</span>
+                <i class="panel top"></i><i class="panel bottom"></i><i class="knob"></i>
+              </span>
+            </span>
+          </button>
+          <div class="meter"><i id="blueMeter"></i></div>
+        </div>
+
+        <div class="actor-stage" id="actorStage">
+          <div class="actor-shadow"></div>
+          <div class="actor" id="actor">
+            <div class="hair"></div>
+            <div class="face"><i class="brow l"></i><i class="brow r"></i><i class="eye l"></i><i class="eye r"></i><i class="nose"></i><i class="moustache"></i><i class="mouth"></i></div>
+            <div class="neck"></div>
+            <div class="shirt"><i class="collar l"></i><i class="collar r"></i><i class="button b1"></i><i class="button b2"></i><i class="button b3"></i><i class="pocket"></i></div>
+            <i class="arm l"></i><i class="arm r"></i><i class="hand l"></i><i class="hand r"></i>
+            <i class="leg l"></i><i class="leg r"></i><i class="shoe l"></i><i class="shoe r"></i>
+          </div>
+        </div>
+
+        <div class="door-zone red-zone" id="redZone">
+          <div class="gesture-label">✊ POING FERME</div>
+          <button class="door-button" id="redDoor">
+            <span class="door-frame">
+              <span class="portal"></span>
+              <span class="door">
+                <span class="answer-card" id="redAnswer">B</span>
+                <i class="panel top"></i><i class="panel bottom"></i><i class="knob"></i>
+              </span>
+            </span>
+          </button>
+          <div class="meter"><i id="redMeter"></i></div>
+        </div>
+      </div>
+
+      <div class="hand-cursor" id="handCursor"><span></span></div>
+      <div class="status" id="status"><i></i><b id="statusText">Raja3 yeddek lil west</b></div>
+      <button id="quit" class="quit">O5rej</button>
+    </section>
+
+    <section id="result" class="screen result">
+      <div class="result-ring"></div>
+      <p class="eyebrow">TA7WISA KEMLET</p>
+      <h2 id="resultTitle">M3ALLEM</h2>
+      <div class="final-score"><b id="finalScore">0</b><span>/10</span></div>
+      <p id="resultText"></p>
+      <button id="replay" class="primary">Ta7wisa jdida</button>
+      <button id="back" class="secondary">Baddel el mode</button>
+    </section>
+  </main>
+
+  <section id="reaction" class="reaction">
+    <div class="reaction-card correct-card">
+      <div class="reaction-rays"></div><div class="mini-character happy"><i class="head"></i><i class="body"></i><i class="arm l"></i><i class="arm r"></i></div><div class="confetti"></div><strong>SA7A!</strong>
+    </div>
+    <div class="reaction-card wrong-card">
+      <div class="mini-door"></div><div class="mini-character oops"><i class="head"></i><i class="body"></i><i class="arm l"></i><i class="arm r"></i></div><div class="stars">✦ ✦ ✦</div><strong>7ITIIII!</strong>
+    </div>
+  </section>
+
+  <div class="cinema-bars"><i></i><i></i></div>
+  <div id="flash"></div><div id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>
